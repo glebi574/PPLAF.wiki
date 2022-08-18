@@ -1,4 +1,4 @@
-## Home
+## [Home](https://github.com/glebi574/PPLAF/wiki)
 ### content
 * pplaf
 * global_variables
