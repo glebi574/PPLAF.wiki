@@ -1,6 +1,6 @@
 ## [Home](https://github.com/glebi574/PPLAF/wiki)
 ### content
-* pplaf
+* [pplaf](https://github.com/glebi574/PPLAF/wiki/pplaf)
 * global_variables
 * math
 * fxmath
