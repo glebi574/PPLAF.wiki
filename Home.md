@@ -8,7 +8,7 @@ This wiki should help you to learn how to use PPLAF.
 # Getting started
 1. Copy `pplaf` folder.
 2. Require `pplaf.lua` and call `pplaf.init(path)`, where `path` is path of PPLAF folder. It will load all modules.
-3. Change values of variables you need in `global_variables.lua`. `START_POS_X` and `START_POS_Y` are used by `camera.lua`. `pplaf.init()` changes level size depending on `LEVEL_WIDTH` and `LEVEL_HEIGTH`.
+3. Change values of variables in `pplaf/global_variables.lua` and settings in `pplaf/settings.lua` if necessary. `START_POS_X` and `START_POS_Y` are used by `camera.lua`. `pplaf.init()` changes level size depending on `LEVEL_WIDTH` and `LEVEL_HEIGTH`.
 ```
 require'/dynamic/pplaf/pplaf.lua'
 pplaf.init'/dynamic/pplaf/'
