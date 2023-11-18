@@ -10,4 +10,4 @@
 * weapons
 * player
 * animation
-* Internal definitions
+* [Internal definitions](https://github.com/glebi574/PPLAF/wiki/internal)
