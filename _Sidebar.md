@@ -1,6 +1,6 @@
 ## [Home](https://github.com/glebi574/PPLAF/wiki)
 ### content
-* [main](https://github.com/glebi574/PPLAF/wiki/pplaf)
+* [main](https://github.com/glebi574/PPLAF/wiki/main)
 * variables
 * settings
 * math
