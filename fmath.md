@@ -1,5 +1,18 @@
 `content/fmath.lua` defines `pplaf.fmath` with functions from `pewpew.fmath` and some missing functions.  
-
+* [abs(*fx* `a`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-absfx-a)  
+* [floor(*fx* `a`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-floorfx-a)  
+* [ceil(*fx* `a`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-ceilfx-a)  
+* [round(*fx* `a`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-roundfx-a)  
+* [fraction(*fx* `a`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-fractionfx-a)  
+* [random(*fx* `a`, *fx* `b`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-randomfx-a-fx-b)  
+* [sqrt(*fx* `a`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-sqrtfx-a)  
+* [sincos(*fx* `angle`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-fx-sincosfx-angle)  
+* [atan2(*fx* `y`, *fx* `x`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-atan2fx-y-fx-x)  
+* [to_int(*fx* `a`)](https://github.com/glebi574/PPLAF/wiki/fmath#int-to_intfx-a)  
+* [to_number(*fx* `a`)](https://github.com/glebi574/PPLAF/wiki/fmath#float-to_numberfx-a)  
+* [to_fx(*float* `a`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-to_fxfloat-a)  
+* [length(*fx* `dx`, *fx* `dy`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-lengthfx-dx-fx-dy)  
+* [length(*fx* `x1`, *fx* `y1`, *fx* `x2`, *fx* `y2`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-lengthfx-dx-fx-dy)  
 ## Functions
 ### *fx* abs(*fx* `a`)
 Returns absolute value of fx number.
