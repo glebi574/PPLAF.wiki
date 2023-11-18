@@ -1,5 +1,38 @@
 `content/entity.lua` defines `pplaf.entity` - Entity framework.  
 ## Overview
+To define `PPLAF` entity, first we have to create file that returns table with entity's type. Many things are optional, so basic `PPLAF` entity looks like:
+```lua
+return {
+  group = 'player',
+}
+```
+A lot of things in `PPLAF` are optional(only `group` parameter is compulsory), so lets take a look at other `PPLAF` functionality:
+```lua
+local hp = 10
+return {
+  hp = hp
+  group = 'player',
+  animation = 'rotating_triangle',
+  weapons = {'basic_gun'},
+  proto = {hp = hp},
+  constructor = function(entity, ...) end,
+  destructor = function(entity, ...) end,
+  ai = function(entity) end,
+}
+```
+> * `hp` - that's just a variable. You can define any variable in entity.
+> * *str* `group` - defines in which `group` entity will be stored. That's useful, as it allows you to iterate through certain entities, like enemies, players, bullets, etc. `group` has to be defined first by [`add_group()`](https://github.com/glebi574/PPLAF/wiki/entity#nil-add_groupstr-group_name).  
+> * *str* `animation` - entity can be animated. You can set this parameter to name of `animation type` and entity will be animated automatically. See how to set up animation types in [animation](https://github.com/glebi574/PPLAF/wiki/animation).  
+> * *table* `weapons` - entity can have weapons. You can define this table and insert `weapon type` names.
+> * *table* `proto` - if presented, `proto` will be set as `metatable` of the entity. So, entity will have access to any variables in `proto`.  
+> * *function* `constructor` - if presented, it will be called upon entity creation. `entity` is entity that was created, `...` are any parameters you've passed to `create` function.  
+> * *function* `destructor` - if presented, it will be called upon `destroyA()` call.  
+> * *function* `ai` - if presented, this function will be called every tick if entity is alive and not exploding.  
+
+There are other variables, defined upon type load:  
+
+> * *str* `file_path` - path of file with entity type  
+> * *str* `folder_path` - if you use [`load_by_typed_dir()`](https://github.com/glebi574/PPLAF/wiki/entity#nil-load_by_typed_dirstr-path-), path to folder containing file with entity type will be stored.  
 * [add_group(*str* `group_name`)](https://github.com/glebi574/PPLAF/wiki/entity#nil-add_groupstr-group_name)  
 * [get_entities()](https://github.com/glebi574/PPLAF/wiki/entity#table-get_entities)  
 * [get_group(*str* `group_name`)](https://github.com/glebi574/PPLAF/wiki/entity#table-get_groupstr-group_name)  
