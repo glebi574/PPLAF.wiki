@@ -2,7 +2,7 @@
 ### content
 * [main](https://github.com/glebi574/PPLAF/wiki/main)
 * [variables](https://github.com/glebi574/PPLAF/wiki/variables)
-* settings
+* [settings](https://github.com/glebi574/PPLAF/wiki/settings)
 * math
 * fmath
 * camera
