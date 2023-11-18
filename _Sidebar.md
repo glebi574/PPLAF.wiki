@@ -1,14 +1,13 @@
 ## [Home](https://github.com/glebi574/PPLAF/wiki)
 ### content
-* [pplaf](https://github.com/glebi574/PPLAF/wiki/pplaf)
-* global_variables.lua
-* settings.lua
+* [main](https://github.com/glebi574/PPLAF/wiki/pplaf)
+* variables
+* settings
 * math
-* fxmath
+* fmath
 * camera
 * entity
-* weapon
+* weapons
 * player
-* trigger
-* switch
-* wall
+* animation
+* Internal definitions
