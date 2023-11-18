@@ -1,4 +1,13 @@
-`content/math.lua` defines `pplaf.math` with some of the removed math functions.
+`content/math.lua` defines `pplaf.math` with some of the removed math functions.  
+* [abs(*float* a)]()
+* [floor(*float* a)]()
+* [ceil(*float* a)]()
+* [round(*float* a)]()
+* [fraction(*float* a)]()
+* [random(*int* a, *int* b)]()
+* [sqrt(*float* a)]()
+* [length(*float* dx, *float* dy)]()
+* [length(*float* x1, *float* y1, *float* x2, *float* y2)]()
 ## Functions
 ### *float* abs(*float* a)
 Returns absolute value of number.
@@ -23,7 +32,7 @@ pplaf.math.round(-3.5)
 ### *float* fraction(*float* a)
 Returns fraction part of the number.
 ```lua
-pplaf.math.ceil(-3.5)
+pplaf.math.fraction(-3.5)
 ```
 ### *int* random(*int* a, *int* b)
 Returns random number in the range [a; b]. Redefine of `fmath.random_int()`
