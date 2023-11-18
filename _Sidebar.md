@@ -3,7 +3,7 @@
 * [main](https://github.com/glebi574/PPLAF/wiki/main)
 * [variables](https://github.com/glebi574/PPLAF/wiki/variables)
 * [settings](https://github.com/glebi574/PPLAF/wiki/settings)
-* math
+* [math](https://github.com/glebi574/PPLAF/wiki/math)
 * fmath
 * camera
 * entity
