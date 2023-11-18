@@ -4,7 +4,7 @@
 * [variables](https://github.com/glebi574/PPLAF/wiki/variables)
 * [settings](https://github.com/glebi574/PPLAF/wiki/settings)
 * [math](https://github.com/glebi574/PPLAF/wiki/math)
-* fmath
+* [fmath](https://github.com/glebi574/PPLAF/wiki/fmath)
 * camera
 * entity
 * weapons
