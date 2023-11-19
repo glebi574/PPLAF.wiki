@@ -1,12 +1,13 @@
 `content/entity.lua` defines `pplaf.entity` - Entity framework.  
 ## Overview
-To define `PPLAF` entity, first we have to create file that returns table with entity's type. Many things are optional, so basic `PPLAF` entity looks like:
+### Entity type
+To define `PPLAF` entity, first we have to create file that returns table with entity's type. Many things are optional(only `group` parameter is compulsory), so basic `PPLAF` entity looks like:
 ```lua
 return {
   group = 'player',
 }
 ```
-A lot of things in `PPLAF` are optional(only `group` parameter is compulsory), so lets take a look at other `PPLAF` functionality:
+Now lets take a look at other `PPLAF` functionality:
 ```lua
 local hp = 10
 return {
@@ -33,6 +34,29 @@ There are other variables, defined upon type load:
 
 > * *str* `file_path` - path of file with entity type  
 > * *str* `folder_path` - if you use [`load_by_typed_dir()`](https://github.com/glebi574/PPLAF/wiki/entity#nil-load_by_typed_dirstr-path-), path to folder containing file with entity type will be stored.  
+
+We defined everything, that PPLAF can process, so let's take a look at entity maintenance.  
+
+* `create()` - this function creates entity, assigns `proto` to it, defines several function depending on what is stored in entity's type and calls constructor if one was defined.  
+* `ai()` - while entity is alive and not exploding, `ai` function is called, if it was defined. AI and entity destruction are maintained by `main()` function. If entity was destroyed, it won't be processed. It's somewhat hard to manually define if destroyed entity was already processed, or not, because of how entities are stored and processed by PPLAF, so be careful.  
+* `destruction` - this part might be a bit confusing. PPLAF defines `entity:destroy()` as prototype of `pewpew.entity_destroy(id)`. Also PPLAF defines  `entity:destroyA(...)`, which calls destructor and removes entity from PPLAF. PPLAF doesn't destroy entities, it only removes them from corresponding storage.  
+`entity type` was created, it's time to load it for further use:
+```lua
+pplaf.entity.load_by_typed_files('/dynamic/assets/entities/',
+  'strange_triangle'
+)
+```
+### Entity
+We defined `entity type` and created entity. Let's see, what stored in it:
+> * `hp` - remember, every variable defined in `proto` will be available in `entity`.  
+> * `id` - entity's id.
+> * `type` - table with `entity type`.
+> * `weapons` - table with `weapon` tables if they were defined in `entity type`.
+> * `animation` - table with information, required for `animation` framework to work, if `animation` was defined in `entity type`.
+> * `is_alive` - value, representing if entity is alive or not. This value is used to know if `ai()` should be called or not and set automatically by `entity:destroy()` and `entity:start_exploding()`.
+> * `is_exploding` - value, representing if entity is exploding or not. This value is used to know if `ai()` should be called or not and set automatically by `entity:start_exploding()`.
+> * `__indexP` - internal value, used for entity destruction. Don't modify if you don't know what you're doing.
+> * `functions` - `pewpew` functions are assigned to entity with slightly changed names. Usually these changes remove `customizable_entity_` or `entity_`. You can also assigned any function or value in `proto` or manually in `constructor`.  
 * [add_group(*str* `group_name`)](https://github.com/glebi574/PPLAF/wiki/entity#nil-add_groupstr-group_name)  
 * [get_entities()](https://github.com/glebi574/PPLAF/wiki/entity#table-get_entities)  
 * [get_group(*str* `group_name`)](https://github.com/glebi574/PPLAF/wiki/entity#table-get_groupstr-group_name)  
