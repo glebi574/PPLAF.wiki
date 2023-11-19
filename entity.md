@@ -57,6 +57,12 @@ We defined `entity type` and created entity. Let's see, what stored in it:
 > * `is_exploding` - value, representing if entity is exploding or not. This value is used to know if `ai()` should be called or not and set automatically by `entity:start_exploding()`.
 > * `__indexP` - internal value, used for entity destruction. Don't modify if you don't know what you're doing.
 > * `functions` - `pewpew` functions are assigned to entity with slightly changed names. Usually these changes remove `customizable_entity_` or `entity_`. You can also assigned any function or value in `proto` or manually in `constructor`.  
+
+To create loaded entity you call `create()`:
+```lua
+pplaf.entity.create(100fx, 100fx, 'strange_triangle')
+```
+## pplaf.entity
 * [add_group(*str* `group_name`)](https://github.com/glebi574/PPLAF/wiki/entity#nil-add_groupstr-group_name)  
 * [get_entities()](https://github.com/glebi574/PPLAF/wiki/entity#table-get_entities)  
 * [get_group(*str* `group_name`)](https://github.com/glebi574/PPLAF/wiki/entity#table-get_groupstr-group_name)  
