@@ -24,7 +24,7 @@ return {
 > * `hp` - that's just a variable. You can define any variable in entity.
 > * `group` - defines in which `group` entity will be stored. That's useful, as it allows you to iterate through certain entities, like enemies, players, bullets, etc. `group` has to be defined first by [`add_group()`](https://github.com/glebi574/PPLAF/wiki/entity#nil-add_groupstr-group_name).  
 > * `animation` - entity can be animated. You can set this parameter to name of `animation type` and entity will be animated automatically. See how to set up animation types in [animation](https://github.com/glebi574/PPLAF/wiki/animation).  
-> * `weapons` - entity can have weapons. You can define this table and insert `weapon type` names.
+> * `weapons` - entity can have weapons. You can define this table and insert `weapon type` names. See how to set up weapon types in [weapons](https://github.com/glebi574/PPLAF/wiki/weapons).
 > * `proto` - if presented, `proto` will be set as `metatable` of the entity. So, entity will have access to any variables in `proto`.  
 > * `constructor` - if presented, it will be called upon entity creation. `entity` is entity that was created, `...` are any parameters you've passed to `create` function.  
 > * `destructor` - if presented, it will be called upon `destroyA()` call.  
