@@ -18,14 +18,15 @@ return {
 }
 ```
 > * `template` - index, which defines how animation is stored and will be processed.
-> * `frames_per_tick` - if `1`, every tick, mesh `A` is applied to entity, 30fps animation. If `2`, every tick, meshes `A` and `A + 1` are applied to entity, 60fps animation. See *.
-> * `frame_offset` - additional offset, which allows you to store additional frames after ones, used in animation. If isn't presented, it is automatically set to 0. See *.
-> * `variation_amount` - amount of variations, animation has. If not presented, it is automatically set to 1. See *.
-> * `frame_amount` - amount of frames one animation's variation has. See *.
-> * `path` - path to file, containing animation or folder, containing animation files, named from `1.lua` to `N.lua`. See *.
+> * `frames_per_tick` - if `1`, every tick, mesh `A` is applied to entity, 30fps animation. If `2`, every tick, meshes `A` and `A + 1` are applied to entity, 60fps animation.
+> * `frame_offset` - additional offset, which allows you to store additional frames after ones, used in animation. If isn't presented, it is automatically set to 0.
+> * `variation_amount` - amount of variations, animation has. If not presented, it is automatically set to 1. See [Storing Frames](https://github.com/glebi574/PPLAF/wiki/animation#storing-frames).
+> * `frame_amount` - amount of frames one animation's variation has.
+> * `path` - path to file, containing animation or folder, containing animation files, named from `1.lua` to `N.lua`.
 > * `actions` - table, containing actions, tables with parameters, that tell `PPLAF`, how it should animate entity in that moment.  
 
-The best practice would be defining `animation type`, loading it and requiring it by mesh/animation/animation generator. This way you can change parameters once and they will be changed both in animation settings and in mesh itself.
+The best practice would be defining `animation type`, loading it and requiring it by mesh/animation/animation generator. This way you can change parameters once and they will be changed both in animation settings and in mesh itself.  
+More information about how `animation` framework requires you to store meshes is available at [Storing Frames](https://github.com/glebi574/PPLAF/wiki/animation#storing-frames).
 ## Animation
 We defined `animation type` and created entity, containing corresponding `animation`. Let's see, what stored in this `animation`:
 > * `type` - table, containing `animation type`.
@@ -33,14 +34,14 @@ We defined `animation type` and created entity, containing corresponding `animat
 > * `action` - index of current action.
 > * `action_param` - table, containing copy of current action from `animation.type.actions`. Parameters in this table will be changed over time, they're used to process action.
 > * `variation_index` - index of variation[0; N - 1], that will be used by this animation. It is set randomly, but can also be overridden if entity's `constructor` or `proto` defines `entity.override_animation_variation` with certain index of variation.
-> * `variation_offset` - automatically calculated, depending on `frames_per_tick` and `frame_offset`. It is used to calculate current frame. See *.  
+> * `variation_offset` - automatically calculated, depending on `frames_per_tick` and `frame_offset`. It is used to calculate current frame.
 ## Template
 `animation.templates` contains templates, which define how animation is stored and will be processed:
 > * `sf` = 0 - animation is stored in single file, `A` variations are stored in this file, every variation contains `B` frames.
 > * `mf_variation` = 1 - animation is stored in multiple files, every file represents 1 variation of animation and contains `B` frames.
 > * `mf_frame` = 2 - animation is stored in multiple files, every file represents 1 frame of animation and contains `A` variations.
 > * `mf_variated_frame` = 3 - animation is stored in multiple files, every file represents 1 variation of 1 frame.
-## Storing frames
+## Storing Frames
 `PPLAF` animations require you to store frames in certain way. Templates can change these requirements, but overall idea is same. You store `B` frames for single variation. These frames are divided by ticks, so there are `C` frames per tick. In `C` frames first or first 2 frames(depending on `frames_per_tick` value) are used by `animation` framework to animate entity. Next frames aren't used, but can be allocated for manual use by changing value of `frame_offset`. The most common use for this additional frame is damaged variation of entity mesh. Same can be achieved by modifying color of the mesh, if it's simple enough or by creating another mesh, containing only frames with damaged entity. So, you have plenty options. So, `C` = `frames_per_tick` + `frame_offset` and you alternate `C` frames for every tick.
 ## Actions
 `PPLAF` animations require you to determine, how entity will be animated. Actions system allows you to create order of animations, loops, etc. Action is filled like:
