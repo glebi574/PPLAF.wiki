@@ -1,4 +1,5 @@
-`content/animation` defines `pplaf.animation` - Animation framework.
+`content/animation` defines `pplaf.animation` - Animation framework.  
+Examples: [assets/animations/](https://github.com/glebi574/PPLAF/tree/main/pplaf/assets/animations)
 ## Overview
 `pewpew` has basic features, that allow you to create 30/60fps animations. `PPLAF` automates this process and adds a lot of flexible features.
 ### Animation type
@@ -20,7 +21,7 @@ return {
 > * `template` - index, which defines how animation is stored and will be processed.
 > * `frames_per_tick` - if `1`, every tick, mesh `A` is applied to entity, 30fps animation. If `2`, every tick, meshes `A` and `A + 1` are applied to entity, 60fps animation.
 > * `frame_offset` - additional offset, which allows you to store additional frames after ones, used in animation. If isn't presented, it is automatically set to 0.
-> * `variation_amount` - amount of variations, animation has. If not presented, it is automatically set to 1. See [Storing Frames](https://github.com/glebi574/PPLAF/wiki/animation#storing-frames).
+> * `variation_amount` - amount of variations, animation has. If not presented, it is automatically set to 1.
 > * `frame_amount` - amount of frames one animation's variation has.
 > * `path` - path to file, containing animation or folder, containing animation files, named from `1.lua` to `N.lua`.
 > * `actions` - table, containing actions, tables with parameters, that tell `PPLAF`, how it should animate entity in that moment.  
