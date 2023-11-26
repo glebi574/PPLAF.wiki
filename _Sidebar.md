@@ -7,7 +7,7 @@
 * [fmath](https://github.com/glebi574/PPLAF/wiki/fmath)
 * [entity](https://github.com/glebi574/PPLAF/wiki/entity)
 * [weapons](https://github.com/glebi574/PPLAF/wiki/weapons)
-* player
+* [player](https://github.com/glebi574/PPLAF/wiki/player)
 * camera
 * animation
 * [Internal definitions](https://github.com/glebi574/PPLAF/wiki/internal)
