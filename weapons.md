@@ -1,4 +1,5 @@
 `content/weapons.lua` defines `pplaf.weapons` - Weapons framework.
+Examples: [assets/weapons/](https://github.com/glebi574/PPLAF/tree/main/pplaf/assets/animations)
 ## Overview
 `PPLAF` allows you to define entity's ai any way you want. But also `PPLAF` has weapons framework, which allows you to defines weapon types and divide ai functions between entity and its weapons.
 ### Weapon type
