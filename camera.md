@@ -1,7 +1,7 @@
 `content/camera.lua` defines `pplaf.camera` - Camera framework.
 ## Overview
 `pewpew` camera follows average position of every player, controlled by player. `pewpew` functions also allow you to override camera position. `PPLAF` uses this feature to automate camera movement and allow you to control it by changing certain parameters.  
-To control `camera` parameters you use `configure()`. Let's see parameters `camera` has:
+To control camera parameters you use [`configure()`](https://github.com/glebi574/PPLAF/wiki/camera#nil-configuretable-options). Let's see parameters, you can configure:
 > * `current_*` - current x/y/z camera coordinate.  
 > * `static_*` - if not `nil`, x/y/z camera coordinate won't be changed. If current coordinate isn't equal to static coordinate, camera will keep moving to static coordinate.
 > * `offset_*` - if not `nil`, additional offset will be added to camera x/y/z coordinate. If corresponding coordinate is static, offset isn't applied.
@@ -15,12 +15,12 @@ To control `camera` parameters you use `configure()`. Let's see parameters `came
 > * `shooting_z_offset` - maximum camera z offset, applied while using shooting joystick.
 > * `following_type` - index of following type. It determines which entities will be used to calculate average camera position.
 > * `following_param` - parameters, that will be used to calculate average camera position depending on `following_type`.
-> * `ease_function` - custom ease function, that will be applied on certain distance to make camera movement look smooth.
+> * `ease_function` - custom ease function, that will be applied on certain distance to make camera movement look smooth. Ease function is required to take *fx* input and output *fx* value.
 > * `ease_distance` - if camera xy/z position is lower than this value, ease function will be applied.
 > * `velocity` - maximum speed of the camera.
 > * `free_mode` - if `true`, every parameter mentioned before(other than `velocity`) is ignored and camera is controlled by movement joystick.  
 
-`following_type` was mentioned before. There are multiple options for value of `following_type` and `following_param`. Type variants are stored in `camera.following_types`:  
+`following_type` was mentioned before. There are multiple options for value of `following_type` and `following_param`. Type variants are stored in [`camera.following_types`](https://github.com/glebi574/PPLAF/wiki/camera#variables):  
 
 > * `entity` = 100 - single entity is followed, `following_param` contains `id` of this entity.
 > * `entity_list` = 101 - multiple entities are followed, `following_param` contains ids of these entities.
@@ -28,7 +28,8 @@ To control `camera` parameters you use `configure()`. Let's see parameters `came
 > * `group_list` = 201 - every entity in list of groups are followed, `following_param` contains names of the groups.
 > * `all` = 300 - every entity is followed, `following_param` isn't used in this case.
 ## pplaf.camera
-
+* [configure(*table* `options`)](https://github.com/glebi574/PPLAF/wiki/camera#nil-configuretable-options)  
+* [main()]()  
 ## Variables
 `following_types` - table, containing possible options for following different groups of entities.  
 `options` - table, containing current parameters for camera position, speed, movement parameters, etc.  
@@ -41,5 +42,8 @@ pplaf.camera.configure({
   static_y = 500fx,
 })
 ```
-### *nil* main()
+### *nil* main(https://github.com/glebi574/PPLAF/wiki/camera#nil-main)
 Camera callback that modifies `camera` position and other parameters depending on current parameters.
+```lua
+pplaf.camera.main()
+```
