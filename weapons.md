@@ -26,7 +26,7 @@ There are other variables, defined upon type load:
 
 > * *str* `file_path` - path of file with weapon type.  
 > * *str* `folder_path` - if you use [load_by_typed_dir()](https://github.com/glebi574/PPLAF/wiki/weapons#nil-load_by_typed_dirstr-path-), path to folder containing file with weapon type will be stored.  
-## Weapon
+### Weapon
 We defined `weapon type` and created `entity`, containing `weapon` of this type. Let's see what stored in it:  
 > * `recharge` - remember, every variable defined in `proto` will be available in weapon.  
 > * `entity` - table with entity, that has this weapon. This allows you access to any parameter of `entity` or `entity type` or this and other `weapons`, etc.  
