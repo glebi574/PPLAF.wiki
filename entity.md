@@ -73,7 +73,7 @@ pplaf.entity.create(100fx, 100fx, 'strange_triangle')
 * [create(*fx* `x`, *fx* `y`, *str* `type`, `...`)](https://github.com/glebi574/PPLAF/wiki/entity#table-createfx-x-fx-y-str-type-)  
 * [main()](https://github.com/glebi574/PPLAF/wiki/entity#nil-main)  
 ## Variables
-`pewpew_proto` - prototype of `pewpew` functions, that can be used with custom entities. For example: `entity:set_mesh(path, index)`.  
+`pewpew_proto` - prototype of `pewpew` functions, that can be used with custom entities. For example: `entity:set_mesh(path, index)`. See [pewpew_proto.lua](https://github.com/glebi574/PPLAF/blob/main/pplaf/content/pewpew_proto.lua) for more function prototypes.  
 `types` - table, containing loaded types with type names as their keys.  
 ## Functions
 ### *nil* add_group(*str* `group_name`)
