@@ -60,5 +60,3 @@ pplaf.weapons.load_by_typed_files('/dynamic/assets/weapons/',
   'laser'
 )
 ```
-### *table* create(*table* entity)
-Create all weapons, presented as weapon types in entity type. You don't need to use that function yourself, as PPLAF uses it automatically.
