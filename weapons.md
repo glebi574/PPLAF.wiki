@@ -2,7 +2,7 @@
 ## Overview
 `PPLAF` allows you to define entity's ai any way you want. But also `PPLAF` has weapons framework, which allows you to defines weapon types and divide ai functions between entity and its weapons.
 ### Weapon type
-To define `PPLAF` weapon, first we have to create file that returns table with weapon's type. Many things are optional(only ai function is compulsory), so basic PPLAF weapon looks like:  
+To define `PPLAF` weapon, first we have to create file that returns table with weapon's type. Many things are optional(only ai function is compulsory), so basic `PPLAF` weapon looks like:  
 ```lua
 return {
   ai = function(weapon) end,
