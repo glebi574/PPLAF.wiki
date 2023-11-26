@@ -38,8 +38,29 @@ We defined `animation type` and created entity, containing corresponding `animat
 `animation.templates` contains templates, which define how animation is stored and will be processed:
 > * `sf` = 0 - animation is stored in single file, `A` variations are stored in this file, every variation contains `B` frames.
 > * `mf_variation` = 1 - animation is stored in multiple files, every file represents 1 variation of animation and contains `B` frames.
-> * `mf_frame` = 2 - aniamtion is stored in multiple files, every file represents 1 frame of animation and contains `A` variations.
+> * `mf_frame` = 2 - animation is stored in multiple files, every file represents 1 frame of animation and contains `A` variations.
 > * `mf_variated_frame` = 3 - animation is stored in multiple files, every file represents 1 variation of 1 frame.
+## Storing frames
+`PPLAF` animations require you to store frames in certain way. Templates can change these requirements, but overall idea is same. You store `B` frames for single variation. These frames are divided by ticks, so there are `C` frames per tick. In `C` frames first or first 2 frames(depending on `frames_per_tick` value) are used by `animation` framework to animate entity. Next frames aren't used, but can be allocated for manual use by changing value of `frame_offset`. The most common use for this additional frame is damaged variation of entity mesh. Same can be achieved by modifying color of the mesh, if it's simple enough or by creating another mesh, containing only frames with damaged entity. So, you have plenty options. So, `C` = `frames_per_tick` + `frame_offset` and you alternate `C` frames for every tick.
+## Actions
+`PPLAF` animations require you to determine, how entity will be animated. Actions system allows you to create order of animations, loops, etc. Action is filled like:
+```lua
+{'wait', 10}
+{100, 10}
+```
+First parameter is action type or corresponding index. Names are automatically replaced with corresponding indexes when animation is loaded. Next parameters are defined by action type itself. Action types are stored in `animation.actions`:
+> * `wait` - {100, N} - mesh isn't set, waiting for `N` ticks; frames aren't incremented; after `N` frames go to next action
+> * `wait_and_increment` - {101, N} - mesh isn't set, waiting for `N` ticks; frames are incremented; after `N` frames go to next action
+> * `wait_and_decrement` - {102, N} - mesh isn't set, waiting for `N` ticks; frames are decremented; after `N` frames go to next action
+> * `animate` - {200, A} - mesh is set to current frame while frame is in less than `A`; frames are incremented; after frame is equal to `A` go to next action
+> * `animate_back` - {201, A} - mesh is set to current frame while frame is in more than `A`; frames are decremented; after frame is equal to `A` go to next action
+> * `loop` - {300, A, B} - mesh is set to current frame, after frame is equal to `B`, frame is set to `A`; frames are incremented
+> * `loopW` - {301, A, B, Q} - mesh is set to current frame, after frame is equal to `B`, frame is set to `A`; frames are incremented; after `Q` loops go to next action(last frame is kept instead of being reset to `A`)
+> * `loop_back` - {302, A, B} - mesh is set to current frame, after frame is equal to `A`, frame is set to `B`; frames are decremented
+> * `loop_backW` - {303, A, B, Q} - mesh is set to current frame, after frame is equal to `A`, frame is set to `B`; frames are decremented; after `Q` loops go to next action(last frame is kept instead of being reset to `B`)
+> * `loop_back_forth` - {304, A, B} - mesh is set to current frame; mesh is incremented/decremented after reaching corresponding frame
+> * `loop_back_forthW` - {305, A, B, Q} - mesh is set to current frame; mesh is incremented/decremented after reaching corresponding frame; after `Q` loops(forth-back loops, double for full loops) go to next action(last frame is kept instead of being reset to `A`/`B`)
+> * `set_frame` - {400, N} - frame is set to `N`; go to next action  
 ## pplaf.animation
 * [load_by_typed_dir(*str* `path`, `...`)](https://github.com/glebi574/PPLAF/wiki/animation#nil-load_by_typed_dirstr-path-)  
 * [load_by_typed_files(*str* `path`, `...`)](https://github.com/glebi574/PPLAF/wiki/animation#nil-load_by_typed_filesstr-path-)  
