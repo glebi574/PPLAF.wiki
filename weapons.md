@@ -4,7 +4,7 @@
 * [set_type_proto(*str* `path`)](https://github.com/glebi574/PPLAF/wiki/weapons#nil-set_type_protostr-path)  
 * [load_by_typed_dir(*str* `path`, `...`)](https://github.com/glebi574/PPLAF/wiki/weapons#nil-load_by_typed_dirstr-path-)  
 * [load_by_typed_files(*str* `path`, `...`)](https://github.com/glebi574/PPLAF/wiki/weapons#nil-load_by_typed_filesstr-path-)  
-* [create(*table* entity)]()  
+* [create(*table* entity)](https://github.com/glebi574/PPLAF/wiki/weapons#table-createtable-entity)  
 ## Variables
 `types` - table, containing loaded types with type names as their keys.
 ## Functions
