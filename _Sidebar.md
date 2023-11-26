@@ -9,5 +9,5 @@
 * [weapons](https://github.com/glebi574/PPLAF/wiki/weapons)
 * [player](https://github.com/glebi574/PPLAF/wiki/player)
 * [camera](https://github.com/glebi574/PPLAF/wiki/camera)
-* animation
+* [animation](https://github.com/glebi574/PPLAF/wiki/animation)
 * [Internal definitions](https://github.com/glebi574/PPLAF/wiki/internal)
