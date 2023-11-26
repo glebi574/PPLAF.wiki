@@ -32,8 +32,8 @@ return {
 
 There are other variables, defined upon type load:  
 
-> * *str* `file_path` - path of file with entity type.  
-> * *str* `folder_path` - if you use [`load_by_typed_dir()`](https://github.com/glebi574/PPLAF/wiki/entity#nil-load_by_typed_dirstr-path-), path to folder containing file with entity type will be stored.  
+> * `file_path` - path of file with entity type.  
+> * `folder_path` - if you use [`load_by_typed_dir()`](https://github.com/glebi574/PPLAF/wiki/entity#nil-load_by_typed_dirstr-path-), path to folder containing file with entity type will be stored.  
 
 We defined everything, that PPLAF can process, so let's take a look at entity maintenance.  
 
