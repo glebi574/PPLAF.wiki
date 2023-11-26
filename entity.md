@@ -1,4 +1,5 @@
 `content/entity.lua` defines `pplaf.entity` - Entity framework.  
+Examples: [assets/entities/](https://github.com/glebi574/PPLAF/tree/main/pplaf/assets/entities)
 ## Overview
 ### Entity type
 To define `PPLAF` entity, first we have to create file that returns table with entity's type. Many things are optional(only `group` parameter is compulsory), so basic `PPLAF` entity looks like:
