@@ -3,8 +3,8 @@
 `pewpew` camera follows average position of every player, controlled by player. `pewpew` functions also allow you to override camera position. `PPLAF` uses this feature to automate camera movement and allow you to control it by changing certain parameters.  
 To control camera parameters you use [`configure()`](https://github.com/glebi574/PPLAF/wiki/camera#nil-configuretable-options). Let's see parameters, you can configure:
 > * `current_*` - current x/y/z camera coordinate.  
-> * `static_*` - if not `nil`, x/y/z camera coordinate won't be changed. If current coordinate isn't equal to static coordinate, camera will keep moving to static coordinate.
-> * `offset_*` - if not `nil`, additional offset will be added to camera x/y/z coordinate. If corresponding coordinate is static, offset isn't applied.
+> * `static_*` - if not `nil`, x/y/z camera coordinate won't be changed. If current coordinate isn't equal to static coordinate, camera will keep moving to static coordinate. Static value ignores any coordinate modifiers other than `free_mode`.
+> * `offset_*` - if not `nil`, additional offset will be added to camera x/y/z coordinate.
 > * `min_*` - if not `nil`, camera x/y/z coordinate won't get lower than this value.
 > * `max_*` - if not `nil`, camera x/y/z coordinate won't get higher than this value.
 > * `base_z` - basic z coordinate of camera. Originally it is same as in `pewpew` - `1000fx`.
