@@ -68,9 +68,9 @@ First parameter is action type or corresponding index. Names are automatically r
 * [load_by_typed_files(*str* `path`, `...`)](https://github.com/glebi574/PPLAF/wiki/animation#nil-load_by_typed_filesstr-path-)  
 * [preload_all()](https://github.com/glebi574/PPLAF/wiki/animation#nil-preload_all)  
 ## Variables
-`types` - table, containing loaded types with type names as their keys.
-`template` - table, containing indexes, which determine how animation is stored and will be processed.
-`actions` - table, containing indexes, which determine how animation will be processed while certain action is active.
+`types` - table, containing loaded types with type names as their keys.  
+`template` - table, containing indexes, which determine how animation is stored and will be processed.  
+`actions` - table, containing indexes, which determine how animation will be processed while certain action is active.  
 ## Functions
 ### *nil* load_by_typed_dir(*str* `path`, `...`)
 Loads animations from folder. Folder must contain folders, named by names, presented in `...`, and those must contain file with animation type, named as `animation.lua`.
