@@ -40,7 +40,7 @@ We defined everything, that PPLAF can process, so let's take a look at entity ma
 
 * `create()` - this function creates entity, assigns `proto` to it, defines several function depending on what is stored in entity's type and calls constructor if one was defined.  
 * `ai()` - while entity is alive and not exploding, `ai` function is called, if it was defined. AI and entity destruction are maintained by `main()` function. If entity was destroyed, it won't be processed. It's somewhat hard to manually define if destroyed entity was already processed, or not, because of how entities are stored and processed by PPLAF, so be careful.  
-* `destruction` - this part might be a bit confusing. PPLAF defines `entity:destroy()` as prototype of `pewpew.entity_destroy(id)`. Also PPLAF defines  `entity:destroyA(...)`, which calls destructor and removes entity from PPLAF. PPLAF doesn't destroy entities, it only removes them from corresponding storage.  
+* `destruction` - this part might be a bit confusing. PPLAF defines `entity:destroy()` as prototype of `pewpew.entity_destroy(id)`. Also PPLAF defines  `entity:destroyA(...)`, which calls destructor and removes entity from PPLAF. PPLAF doesn't destroy entities, it only removes them from corresponding storage. You have to call `destroyA()`, otherwise entity will be kept in `PPLAF` storage. This won't show you any errors, but over time this can cause performance issues and maybe even OOM.  
 `entity type` was created, it's time to load it for further use:
 ```lua
 pplaf.entity.load_by_typed_files('/dynamic/assets/entities/',
