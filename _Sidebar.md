@@ -8,6 +8,6 @@
 * [entity](https://github.com/glebi574/PPLAF/wiki/entity)
 * [weapons](https://github.com/glebi574/PPLAF/wiki/weapons)
 * [player](https://github.com/glebi574/PPLAF/wiki/player)
-* camera
+* [camera](https://github.com/glebi574/PPLAF/wiki/camera)
 * animation
 * [Internal definitions](https://github.com/glebi574/PPLAF/wiki/internal)
