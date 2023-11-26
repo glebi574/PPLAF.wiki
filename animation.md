@@ -23,9 +23,27 @@ return {
 > * `variation_amount` - amount of variations, animation has. If not presented, it is automatically set to 1. See *.
 > * `frame_amount` - amount of frames one animation's variation has. See *.
 > * `path` - path to file, containing animation or folder, containing animation files, named from `1.lua` to `N.lua`. See *.
-> * `actions` - table, containing actions, tables with parameters, that tell `PPLAF`, how it should animate entity in that moment.
-## pplaf.animation
+> * `actions` - table, containing actions, tables with parameters, that tell `PPLAF`, how it should animate entity in that moment.  
 
+The best practice would be defining `animation type`, loading it and requiring it by mesh/animation/animation generator. This way you can change parameters once and they will be changed both in animation settings and in mesh itself.
+## Animation
+We defined `animation type` and created entity, containing corresponding `animation`. Let's see, what stored in this `animation`:
+> * `type` - table, containing `animation type`.
+> * `frame` - current frame. Frame is incremented depending on `frames_per_tick` and `frame_offset`.
+> * `action` - index of current action.
+> * `action_param` - table, containing copy of current action from `animation.type.actions`. Parameters in this table will be changed over time, they're used to process action.
+> * `variation_index` - index of variation[0; N - 1], that will be used by this animation. It is set randomly, but can also be overridden if entity's `constructor` or `proto` defines `entity.override_animation_variation` with certain index of variation.
+> * `variation_offset` - automatically calculated, depending on `frames_per_tick` and `frame_offset`. It is used to calculate current frame. See *.  
+## Template
+`animation.templates` contains templates, which define how animation is stored and will be processed:
+> * `sf` = 0 - animation is stored in single file, `A` variations are stored in this file, every variation contains `B` frames.
+> * `mf_variation` = 1 - animation is stored in multiple files, every file represents 1 variation of animation and contains `B` frames.
+> * `mf_frame` = 2 - aniamtion is stored in multiple files, every file represents 1 frame of animation and contains `A` variations.
+> * `mf_variated_frame` = 3 - animation is stored in multiple files, every file represents 1 variation of 1 frame.
+## pplaf.animation
+* [load_by_typed_dir(*str* `path`, `...`)](https://github.com/glebi574/PPLAF/wiki/animation#nil-load_by_typed_dirstr-path-)  
+* [load_by_typed_files(*str* `path`, `...`)](https://github.com/glebi574/PPLAF/wiki/animation#nil-load_by_typed_filesstr-path-)  
+* [preload_all()](https://github.com/glebi574/PPLAF/wiki/animation#nil-preload_all)  
 ## Variables
 `types` - table, containing loaded types with type names as their keys.
 `template` - table, containing indexes, which determine how animation is stored and will be processed.
