@@ -39,12 +39,12 @@ We defined `weapon type` and created `entity`, containing `weapon` of this type.
 ## Variables
 `types` - table, containing loaded types with type names as their keys.
 ## Functions
-## *nil* set_type_proto(*str* `path`)
+### *nil* set_type_proto(*str* `path`)
 Defines prototype for weapon types by loading it from `path`.
 ```lua
 pplaf.weapons.set_type_proto'/dynamic/assets/weapons/type_proto.lua'
 ```
-## *nil* load_by_typed_dir(*str* `path`, `...`)
+### *nil* load_by_typed_dir(*str* `path`, `...`)
 Loads weapons from folder. Folder must contain folders, named by names, presented in `...`, and those must contain file with weapon type, named as `weapon.lua`.
 ```lua
 pplaf.weapons.load_by_typed_dir('/dynamic/assets/weapons/',
@@ -52,7 +52,7 @@ pplaf.weapons.load_by_typed_dir('/dynamic/assets/weapons/',
   'laser'
 )
 ```
-## *nil* load_by_typed_files(*str* `path`, `...`)
+### *nil* load_by_typed_files(*str* `path`, `...`)
 Loads weapons from folder. Folder must contain files, named as presented in `...`.
 ```lua
 pplaf.weapons.load_by_typed_files('/dynamic/assets/weapons/',
@@ -60,5 +60,5 @@ pplaf.weapons.load_by_typed_files('/dynamic/assets/weapons/',
   'laser'
 )
 ```
-## *table* create(*table* entity)
+### *table* create(*table* entity)
 Create all weapons, presented as weapon types in entity type. You don't need to use that function yourself, as PPLAF uses it automatically.
