@@ -8,6 +8,8 @@
 * [sqrt(*float* `a`)](https://github.com/glebi574/PPLAF/wiki/math#float-sqrtfloat-a)
 * [length(*float* `dx`, *float* `dy`)](https://github.com/glebi574/PPLAF/wiki/math#float-lengthfloat-dx-float-dy)
 * [length(*float* `x1`, *float* `y1`, *float* `x2`, *float* `y2`)](https://github.com/glebi574/PPLAF/wiki/math#float-lengthfloat-x1-float-y1-float-x2-float-y2)
+* [sqlen(*float* `dx`, *float* `dy`)](https://github.com/glebi574/PPLAF/wiki/math#float-sqlenfloat-dx-float-dy)
+* [sqlen(*float* `x1`, *float* `y1`, *float* `x2`, *float* `y2`)](https://github.com/glebi574/PPLAF/wiki/math#float-sqlenfloat-x1-float-y1-float-x2-float-y2)
 ## Functions
 ### *float* abs(*float* `a`)
 Returns absolute value of number.
@@ -50,4 +52,11 @@ Returns length of vector, defined as {`dx`; `dy`} or as coordinates of it's star
 ```lua
 pplaf.math.length(1, 1)
 pplaf.math.length(1, 2, 5, 7)
+```
+### *float* sqlen(*float* `dx`, *float* `dy`)
+### *float* sqlen(*float* `x1`, *float* `y1`, *float* `x2`, *float* `y2`)
+Returns squared length of vector, defined as {`dx`; `dy`} or as coordinates of it's start and end: (`x1`; `y1`), (`x2`; `y2`).
+```lua
+pplaf.math.sqlen(1, 1)
+pplaf.math.sqlen(1, 2, 5, 7)
 ```
