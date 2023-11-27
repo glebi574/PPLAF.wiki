@@ -13,6 +13,8 @@
 * [to_fx(*float* `a`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-to_fxfloat-a)  
 * [length(*fx* `dx`, *fx* `dy`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-lengthfx-dx-fx-dy)  
 * [length(*fx* `x1`, *fx* `y1`, *fx* `x2`, *fx* `y2`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-lengthfx-dx-fx-dy)  
+* [sqlen(*fx* `dx`, *fx* `dy`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-sqlenfx-dx-fx-dy)  
+* [sqlen(*fx* `x1`, *fx* `y1`, *fx* `x2`, *fx* `y2`)](https://github.com/glebi574/PPLAF/wiki/fmath#fx-sqlenfx-x1-fx-y1-fx-x2-fx-y2)  
 ## Functions
 ### *fx* abs(*fx* `a`)
 Returns absolute value of fx number.
@@ -80,4 +82,11 @@ Returns length of vector, defined as {`dx`; `dy`} or as coordinates of it's star
 ```lua
 pplaf.fmath.length(1fx, 1fx)
 pplaf.fmath.length(1fx, 2fx, 5fx, 7fx)
+```
+### *fx* sqlen(*fx* `dx`, *fx* `dy`)
+### *fx* sqlen(*fx* `x1`, *fx* `y1`, *fx* `x2`, *fx* `y2`)
+Returns squared length of vector, defined as {`dx`; `dy`} or as coordinates of it's start and end: (`x1`; `y1`), (`x2`; `y2`).
+```lua
+pplaf.fmath.sqlen(1fx, 1fx)
+pplaf.fmath.sqlen(1fx, 2fx, 5fx, 7fx)
 ```
