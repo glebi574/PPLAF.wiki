@@ -13,7 +13,7 @@ To control camera parameters you use [`configure()`](https://github.com/glebi574
 > * `movement_z_offset` - maximum camera z offset, applied while using movement joystick.
 > * `shooting_offset` - maximum camera xy offset, applied while using shooting joystick.
 > * `shooting_z_offset` - maximum camera z offset, applied while using shooting joystick.
-> * `following_type` - index of following type. It determines which entities will be used to calculate average camera position.
+> * `following_type` - index of following type. It determines which entities will be used to calculate average camera position. While using [`configure()`](https://github.com/glebi574/PPLAF/wiki/camera#nil-configuretable-options), you can input this parameter as name of the type and it will be transformed to index automatically.
 > * `following_param` - parameters, that will be used to calculate average camera position depending on `following_type`.
 > * `ease_function` - custom ease function, that will be applied on certain distance to make camera movement look smooth. Ease function is required to take *fx* input and output *fx* value.
 > * `ease_distance` - if camera xy/z position is lower than this value, ease function will be applied.
