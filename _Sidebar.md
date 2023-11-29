@@ -10,3 +10,4 @@
 * [camera](https://github.com/glebi574/PPLAF/wiki/camera)
 * [animation](https://github.com/glebi574/PPLAF/wiki/animation)
 * [Internal definitions](https://github.com/glebi574/PPLAF/wiki/internal)
+* [Examples](https://github.com/glebi574/PPLAF/wiki/examples)
