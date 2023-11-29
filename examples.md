@@ -1,5 +1,7 @@
 # Examples
 `PPLAF` has plenty of stuff, this article will give you some examples on how you might use certain tools and functions.  
+* [Entity](https://github.com/glebi574/PPLAF/wiki/examples#entity)  
+* [Entity type](https://github.com/glebi574/PPLAF/wiki/examples#entity-type)  
 ## Entity
 Examples on how to define groups, load types and create entities:
 ```lua
