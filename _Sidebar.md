@@ -1,4 +1,6 @@
 ## [Home](https://github.com/glebi574/PPLAF/wiki)
+* [Examples](https://github.com/glebi574/PPLAF/wiki/examples)
+* [Internal definitions](https://github.com/glebi574/PPLAF/wiki/internal)
 ### content
 * [main](https://github.com/glebi574/PPLAF/wiki/main)
 * [variables](https://github.com/glebi574/PPLAF/wiki/variables)
@@ -9,5 +11,3 @@
 * [player](https://github.com/glebi574/PPLAF/wiki/player)
 * [camera](https://github.com/glebi574/PPLAF/wiki/camera)
 * [animation](https://github.com/glebi574/PPLAF/wiki/animation)
-* [Internal definitions](https://github.com/glebi574/PPLAF/wiki/internal)
-* [Examples](https://github.com/glebi574/PPLAF/wiki/examples)
