@@ -15,7 +15,6 @@ return {
   hp = hp
   group = 'player',
   animation = 'rotating_triangle',
-  weapons = {'basic_gun'},
   proto = {hp = hp},
   constructor = function(entity, ...) end,
   destructor = function(entity, ...) end,
@@ -25,7 +24,6 @@ return {
 > * `hp` - that's just a variable. You can define any variable in entity.
 > * `group` - defines in which `group` entity will be stored. That's useful, as it allows you to iterate through certain entities, like enemies, players, bullets, etc. `group` has to be defined first by [`add_group()`](https://github.com/glebi574/PPLAF/wiki/entity#nil-add_groupstr-group_name).  
 > * `animation` - entity can be animated. You can set this parameter to name of `animation type` and entity will be animated automatically. See how to set up animation types in [animation](https://github.com/glebi574/PPLAF/wiki/animation).  
-> * `weapons` - entity can have weapons. You can define this table and insert `weapon type` names. See how to set up weapon types in [weapons](https://github.com/glebi574/PPLAF/wiki/weapons).
 > * `proto` - if presented, `proto` will be set as `metatable` of the entity. So, entity will have access to any variables in `proto`.  
 > * `constructor` - if presented, it will be called upon entity creation. `entity` is entity that was created, `...` are any parameters you've passed to `create` function.  
 > * `destructor` - if presented, it will be called upon `destroyA()` call.  
@@ -39,8 +37,8 @@ There are other variables, defined upon type load:
 We defined everything, that PPLAF can process, so let's take a look at entity maintenance.  
 
 * `create()` - this function creates entity, assigns `proto` to it, defines several function depending on what is stored in entity's type and calls constructor if one was defined.  
-* `ai()` - while entity is alive and not exploding, `ai` function is called, if it was defined. AI and entity destruction are maintained by `main()` function. If entity was destroyed, it won't be processed. It's somewhat hard to manually define if destroyed entity was already processed, or not, because of how entities are stored and processed by PPLAF, so be careful.  
-* `destruction` - this part might be a bit confusing. PPLAF defines `entity:destroy()` as prototype of `pewpew.entity_destroy(id)`. Also PPLAF defines  `entity:destroyA(...)`, which calls destructor and removes entity from PPLAF. PPLAF doesn't destroy entities, it only removes them from corresponding storage. You have to call `destroyA()`, otherwise entity will be kept in `PPLAF` storage. This won't show you any errors, but over time this can cause performance issues and maybe even OOM.  
+* `ai()` - while entity is alive, `ai` function is called, if it was defined. AI and entity destruction are maintained by `main()` function. If entity was destroyed, it won't be processed. It's somewhat hard to manually define if destroyed entity was already processed, or not, because of how entities are stored and processed by PPLAF, so be careful.  
+* `destruction` - PPLAF defines `entity:destroy()` as prototype of `pewpew.entity_destroy(id)`. Also PPLAF defines  `entity:destroyA(...)`, which calls destructor and removes entity from PPLAF. You have to call `destroyA()`, or entity will be stuck in `PPLAF` storage. `destructor` is optional, as there are multiple ways you can destroy entity.  
 `entity type` was created, it's time to load it for further use:
 ```lua
 pplaf.entity.load_by_typed_files('/dynamic/assets/entities/',
@@ -52,12 +50,11 @@ We defined `entity type` and created entity. Let's see, what stored in it:
 > * `hp` - remember, every variable defined in `proto` will be available in `entity`.  
 > * `id` - entity's id.
 > * `type` - table with `entity type`.
-> * `weapons` - table with `weapon` tables if they were defined in `entity type`.
 > * `animation` - table with information, required for `animation` framework to work, if `animation` was defined in `entity type`.
-> * `is_alive` - value, representing if entity is alive or not. This value is used to know if `ai()` should be called or not and set automatically by `entity:destroy()` and `entity:start_exploding()`.
-> * `is_exploding` - value, representing if entity is exploding or not. This value is used to know if `ai()` should be called or not and set automatically by `entity:start_exploding()`.
-> * `__indexP` - internal value, used for entity destruction. Don't modify if you don't know what you're doing.
-> * `functions` - `pewpew` functions are assigned to entity with slightly changed names. Usually these changes remove `customizable_entity_` or `entity_`. You can also assigned any function or value in `proto` or manually in `constructor`.  
+> * `__indexP` - internal value, used for entity destruction. Don't modify if you don't know what you're doing.  
+
+`pewpew` functions are assigned to entity with slightly changed names. Usually these changes remove `customizable_entity_` or `entity_`. You can also assigned any function or value in `proto` or manually in `constructor`.  
+Also, 
 
 To create loaded entity you call `create()`:
 ```lua
