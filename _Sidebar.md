@@ -8,6 +8,5 @@
 * [math](https://github.com/glebi574/PPLAF/wiki/math)
 * [fmath](https://github.com/glebi574/PPLAF/wiki/fmath)
 * [entity](https://github.com/glebi574/PPLAF/wiki/entity)
-* [player](https://github.com/glebi574/PPLAF/wiki/player)
 * [camera](https://github.com/glebi574/PPLAF/wiki/camera)
 * [animation](https://github.com/glebi574/PPLAF/wiki/animation)
