@@ -13,6 +13,12 @@ pplaf.entity.load_by_typed_files('/dynamic/assets/entities/', 'rotating_triangle
 
 pplaf.entity.create(0fx, 0fx, 'rotating_triangle')
 -- creating entity of type 'rotating_triangle' at (0fx;0fx)
+
+pplaf.entity.def_types_globally()
+-- now any entity types loaded before will be accessible globally
+
+rotating_triangle:create(0fx, 0fx)
+-- so, now we can create entities like that
 ```
 ## Entity type
 Examples of `entity type` functionality:
@@ -43,7 +49,7 @@ return {
   -- proto is entity's prototype. Anything defined here
   -- will be accessible by and specific per entity.
   
-  constructor = function(entity, ...)
+  constructor = function(entity, x, y, ...)
     
   end,
   -- constructor is called upon entity creation.
@@ -90,12 +96,15 @@ print(entity.maintain_weapon) -- function: 0x...
 Example of how to use `constructor`:
 ```lua
 -- in entity type:
-constructor = function(entity, ...)
+constructor = function(entity, x, y, ...)
   local args = {...}
   -- any additional variables that were passed
   
   entity.rotation_speed = args[1]
   -- let's say, we want to set rotation speed per entity
+  
+  entity.id = pewpew.new_customizable_entity(x, y)
+  -- creating entity and defining entity.id
   
   entity:start_spawning(15)
   entity:set_mesh('/dynamic/your_path/mesh.lua', 0)
@@ -153,7 +162,7 @@ Examples of different useful functions you will use often:
 function check_collision_with_group(entity1, group_name)
   local x1, y1 = entity1:get_position()
   -- get position of entity, that should collide with group
-  for _, entity2 in ipairs(pplaf.entity.get_groupL(group_name)) do
+  for _, entity2 in ipairs(pplaf.entity.get_group(group_name)) do
   -- get_groupL(group_name) returns list of entities from group
   -- with corresponding name.
     if entity2:get_is_alive() and entity1 ~= entity2 then
