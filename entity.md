@@ -16,7 +16,7 @@ return {
   group = 'player',
   animation = 'rotating_triangle',
   proto = {hp = hp},
-  constructor = function(entity, ...) end,
+  constructor = function(entity, x, y, ...) end,
   destructor = function(entity, ...) end,
   ai = function(entity) end,
 }
@@ -34,6 +34,7 @@ There are other variables, defined upon type load:
 > * `file_path` - path of file with entity type.  
 > * `folder_path` - if you use [`load_by_typed_dir()`](https://github.com/glebi574/PPLAF/wiki/entity#nil-load_by_typed_dirstr-path-), path to folder containing file with entity type will be stored.  
 
+Also function `type:create(x, y, ...)` assigned to type on its load. It calls `pplaf.entity.create()`.  
 We defined everything, that PPLAF can process, so let's take a look at entity maintenance.  
 
 * `create()` - this function creates entity, assigns `proto` to it, defines several function depending on what is stored in entity's type and calls constructor if one was defined.  
@@ -53,20 +54,18 @@ We defined `entity type` and created entity. Let's see, what stored in it:
 > * `animation` - table with information, required for `animation` framework to work, if `animation` was defined in `entity type`.
 > * `__indexP` - internal value, used for entity destruction. Don't modify if you don't know what you're doing.  
 
-`pewpew` functions are assigned to entity with slightly changed names. Usually these changes remove `customizable_entity_` or `entity_`. You can also assigned any function or value in `proto` or manually in `constructor`.  
-Also, 
-
+`pewpew` functions are assigned to entity with slightly changed names. Usually these changes remove `customizable_entity_` or `entity_`. You can also assign any function or value in `proto` or manually in `constructor`.  
+If `animation` field exists, function `entity:set_animation_variation(index)` will be available. Index is variation index in range [0; N - 1].  
 To create loaded entity you call `create()`:
 ```lua
 pplaf.entity.create(100fx, 100fx, 'strange_triangle')
 ```
 ## pplaf.entity
 * [add_group(*str* `group_name`)](https://github.com/glebi574/PPLAF/wiki/entity#nil-add_groupstr-group_name)  
-* [get_entities()](https://github.com/glebi574/PPLAF/wiki/entity#table-get_entities)  
 * [get_group(*str* `group_name`)](https://github.com/glebi574/PPLAF/wiki/entity#table-get_groupstr-group_name)  
-* [get_groupL(*str* `group_name`)](https://github.com/glebi574/PPLAF/wiki/entity#table-get_grouplstr-group_name)  
-* [set_type_proto(*str* `path`)](https://github.com/glebi574/PPLAF/wiki/entity#nil-set_type_protostr-path)  
 * [load_by_typed_dir(*str* `path`, `...`)](https://github.com/glebi574/PPLAF/wiki/entity#nil-load_by_typed_dirstr-path-)  
+* [def_types_in_pplaf](https://github.com/glebi574/PPLAF/wiki/entity#nil-def_types_in_pplaf)  
+* [def_types_globally](https://github.com/glebi574/PPLAF/wiki/entity#nil-def_types_globally)  
 * [load_by_typed_files(*str* `path`, `...`)](https://github.com/glebi574/PPLAF/wiki/entity#nil-load_by_typed_filesstr-path-)  
 * [create(*fx* `x`, *fx* `y`, *str* `type`, `...`)](https://github.com/glebi574/PPLAF/wiki/entity#table-createfx-x-fx-y-str-type-)  
 * [main()](https://github.com/glebi574/PPLAF/wiki/entity#nil-main)  
@@ -79,25 +78,10 @@ Creates group.
 ```lua
 pplaf.entity.add_group'player'
 ```
-### *table* get_entities()
-Returns `entities` table.
-```lua
-local entities = pplaf.entity.get_entities()
-```
 ### *table* get_group(*str* `group_name`)
-Returns group.
+Returns iteratable group.
 ```lua
 local players = pplaf.entity.get_group'player'
-```
-### *table* get_groupL(*str* `group_name`)
-Returns list of entities, contained in the `group`.
-```lua
-local players_list = pplaf.entity.get_groupL'player'
-```
-### *nil* set_type_proto(*str* `path`)
-Defines prototype for entity types by loading it from `path`.
-```lua
-pplaf.entity.set_type_proto'/dynamic/assets/entities/type_proto.lua'
 ```
 ### *nil* load_by_typed_dir(*str* `path`, `...`)
 Loads entities from folder. Folder must contain folders, named by names, presented in `...`, and those must contain file with entity type, named as `entity.lua`.
@@ -114,6 +98,18 @@ pplaf.entity.load_by_typed_files('/dynamic/assets/entities/',
   'rotating_triangle',
   'strange_triangle'
 )
+```
+### *nil* def_types_in_pplaf()
+Any typed declared available in `pplaf.entity.types` now will be available in `pplaf.entity`.
+```lua
+def_types_in_pplaf()
+pplaf.entity.strange_triangle:create(0fx, 0fx)
+```
+### *nil* def_types_globally()
+Any typed declared available in `pplaf.entity.types` now will be available globally.
+```lua
+def_types_globally()
+strange_triangle:create(0fx, 0fx)
 ```
 ### *table* create(*fx* `x`, *fx* `y`, *str* `type`, `...`)
 Creates entity in coordinates (`x`; `y`) of `type` and returns it. `...` arguments are passed to `constructor`, if one was defined.
