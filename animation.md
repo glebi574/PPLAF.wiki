@@ -34,8 +34,8 @@ We defined `animation type` and created entity, containing corresponding `animat
 > * `frame` - current frame. Frame is incremented depending on `frames_per_tick` and `frame_offset`.
 > * `action` - index of current action.
 > * `action_param` - table, containing copy of current action from `animation.type.actions`. Parameters in this table will be changed over time, they're used to process action.
-> * `variation_index` - index of variation[0; N - 1], that will be used by this animation. It is set randomly, but can also be overridden if entity's `constructor` or `proto` defines `entity.override_animation_variation` with certain index of variation.
-> * `variation_offset` - automatically calculated, depending on `frames_per_tick` and `frame_offset`. It is used to calculate current frame.
+> * `variation_index` - index of variation[0; N - 1], that will be used by this animation. It is set to 0, but you can also call `entity:set_animation_variation(index)` to change this value and corresponding offset.
+> * `variation_offset` - automatically calculated, depending on `variation_index` and `frame_amount`. It is used to calculate current frame.
 ## Template
 `animation.templates` contains templates, which define how animation is stored and will be processed:
 > * `sf` = 0 - animation is stored in single file, `A` variations are stored in this file, every variation contains `B` frames.
