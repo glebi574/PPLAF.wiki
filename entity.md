@@ -62,6 +62,7 @@ pplaf.entity.create(100fx, 100fx, 'strange_triangle')
 ```
 ## pplaf.entity
 * [add_group(*str* `group_name`)](https://github.com/glebi574/PPLAF/wiki/entity#nil-add_groupstr-group_name)  
+* [add_group(*str* `group_name`)](https://github.com/glebi574/PPLAF/wiki/entity#nil-add_groups)  
 * [get_group(*str* `group_name`)](https://github.com/glebi574/PPLAF/wiki/entity#table-get_groupstr-group_name)  
 * [load_by_typed_dir(*str* `path`, `...`)](https://github.com/glebi574/PPLAF/wiki/entity#nil-load_by_typed_dirstr-path-)  
 * [def_types_in_pplaf](https://github.com/glebi574/PPLAF/wiki/entity#nil-def_types_in_pplaf)  
@@ -77,6 +78,11 @@ pplaf.entity.create(100fx, 100fx, 'strange_triangle')
 Creates group.
 ```lua
 pplaf.entity.add_group'player'
+```
+### *nil* add_groups(`...`)
+Creates groups.
+```lua
+pplaf.entity.add_groups('player', 'player_bullet')
 ```
 ### *table* get_group(*str* `group_name`)
 Returns iteratable group.
